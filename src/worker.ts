@@ -17,9 +17,7 @@ const UNAUTHENTICATED_SETTING = "RADISH_ALLOW_UNAUTHENTICATED";
 const INSTANCE_NAME_LIMIT = 128;
 const INSTANCE_NAME = /^[A-Za-z0-9._:-]+$/;
 
-export const ColdTier = Cloudflare.R2.Bucket(COLD_TIER_BINDING, {
-  forceDestroy: true,
-});
+export const ColdTier = Cloudflare.R2.Bucket(COLD_TIER_BINDING);
 
 const matchesWithoutLeakingTiming = (presented: string, expected: string): boolean => {
   if (expected.length === 0) return false;
